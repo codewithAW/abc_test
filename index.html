@@ -262,6 +262,19 @@
 .bear-note-card.note-reveal{animation:noteReveal .36s ease-out both}@keyframes noteReveal{0%{transform:translateY(8px) scale(.96);opacity:.5}100%{transform:none;opacity:1}}
 #jar .scene-actions{margin-top:15px}#jar .note-counter{font-size:12px;margin-top:9px}
 @media(prefers-reduced-motion:reduce){.bear-note-card.note-reveal{animation:none}}
+
+/* Midnight gate, with an aligned, idle-friendly countdown. */
+#startStory[hidden],#midnightCountdown[hidden]{display:none!important}
+.midnight-countdown{width:min(100%,365px);margin:0 auto;text-align:center}
+.midnight-label{font-size:12px;color:#fbd5eb;letter-spacing:.05em;margin-bottom:10px}
+.midnight-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.midnight-clock>div{padding:11px 3px 9px;border-radius:14px;border:1px solid #ffe3f63b;background:linear-gradient(150deg,#ffffff16,#ffffff07);box-shadow:inset 0 1px #ffffff1c}
+.midnight-clock strong{display:block;font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,7vw,38px);font-variant-numeric:tabular-nums;line-height:1.15;color:#fff0f8}
+.midnight-clock small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.09em;margin-top:5px;color:#eac7e1}
+.midnight-date{margin:11px auto 0;font-size:11px;color:#ebcce5}
+.midnight-lock{margin:9px auto 0;font-size:12px;color:#ffd3e7}
+.midnight-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hero-card:has(#midnightCountdown:not([hidden])) .hero-art{width:min(53vw,205px)}
 </style>
 </head>
 <body>
@@ -285,15 +298,27 @@
 
     <section class="hero" id="hero">
       <div class="panel hero-card">
-        <div class="eyebrow">A little surprise for you</div>
+        <div class="eyebrow" id="midnightEyebrow">A little surprise, sealed until midnight</div>
         <h1 class="display">Happy New Year <span class="year">2027</span></h1>
-        <p class="lead">A new year, a thousand wishes, and a little love just for you.</p>
+        <p class="lead" id="midnightLead">A little magic is waiting for you. Come back when the clock strikes twelve.</p>
         <div class="hero-art">
           <canvas id="heroAssembleCanvas" width="500" height="500"></canvas>
           <button class="hero-heart-button" id="heroHeartBtn" aria-label="Send a heart">♥</button>
         </div>
         <div class="hero-actions">
-          <button class="btn" id="startStory">Celebrate New Year ♡</button>
+          <div id="midnightCountdown" class="midnight-countdown">
+  <div class="midnight-label">Until our beautiful new beginning</div>
+  <div class="midnight-clock" role="timer" aria-label="Time until New Year in Pakistan">
+    <div><strong id="midDays">00</strong><small>Days</small></div>
+    <div><strong id="midHours">00</strong><small>Hours</small></div>
+    <div><strong id="midMinutes">00</strong><small>Minutes</small></div>
+    <div><strong id="midSeconds">00</strong><small>Seconds</small></div>
+  </div>
+  <div class="midnight-date">1 January 2027 · 12:00 AM PKT</div>
+  <div class="midnight-lock">♡ Your surprise will open automatically</div>
+</div>
+<button class="btn" id="startStory" hidden disabled>Celebrate New Year ♡</button>
+<span class="midnight-announcement" id="midnightAnnouncement" role="status"></span>
         </div>
       </div>
     </section>
@@ -616,6 +641,32 @@
 
     $('heroHeartBtn').addEventListener('click', (e)=>{ const r=e.currentTarget.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,28); animateHeroHeart(); });
 
+    /* Fixed Pakistan midnight. No continuous timer after unlock. */
+    const NEW_YEAR_AT=Date.parse('2027-01-01T00:00:00+05:00');
+    let midnightTimer=0,midnightUnlocked=false;
+    function updateMidnight(){
+      clearTimeout(midnightTimer);midnightTimer=0;
+      const remaining=NEW_YEAR_AT-Date.now();
+      if(remaining<=0){
+        if(!midnightUnlocked){
+          midnightUnlocked=true;
+          $('midnightCountdown').hidden=true;
+          $('startStory').hidden=false;$('startStory').disabled=false;
+          $('midnightEyebrow').textContent='A little surprise for you';
+          $('midnightLead').textContent='A new year, a thousand wishes, and a little love just for you.';
+          $('midnightAnnouncement').textContent='Happy New Year! Your surprise is now ready.';
+          if(!document.hidden){animateHeroHeart();burst(innerWidth/2,innerHeight*.4,coarse?32:55,['#ff9cc8','#ffe6ac','#fff0f6','#d5b2ff']);}
+        }
+        return;
+      }
+      const seconds=Math.ceil(remaining/1000);
+      const values=[['midDays',Math.floor(seconds/86400)],['midHours',Math.floor(seconds/3600)%24],['midMinutes',Math.floor(seconds/60)%60],['midSeconds',seconds%60]];
+      for(const [id,value] of values){const el=$(id),s=String(value).padStart(2,'0');if(el.textContent!==s)el.textContent=s}
+      if(!document.hidden)midnightTimer=setTimeout(updateMidnight,Math.max(1,Math.min(remaining,remaining%1000||1000)));
+    }
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(midnightTimer);midnightTimer=0}else updateMidnight()});
+    addEventListener('pageshow',updateMidnight);
+    
     /* modal + naming */
     function updateName(name){
       state.name = name && name.trim() ? name.trim() : 'someone special';
@@ -624,7 +675,7 @@
       $('finaleName').textContent = displayName();
       $('finaleCopy').textContent = `The world has billions of people, but this little universe was made for ${personName()}.`;
     }
-    function openNameModal(){ $('nameModal').classList.add('show'); $('nameModal').setAttribute('aria-hidden','false'); $('nameInput').value = state.name === 'someone special' ? '' : state.name; $('nameInput').focus(); }
+    function openNameModal(){ if(!midnightUnlocked){updateMidnight();if(!midnightUnlocked)return;} $('nameModal').classList.add('show'); $('nameModal').setAttribute('aria-hidden','false'); $('nameInput').value = state.name === 'someone special' ? '' : state.name; $('nameInput').focus(); }
     function closeNameModal(){ $('nameModal').classList.remove('show'); $('nameModal').setAttribute('aria-hidden','true'); }
     $('startStory').addEventListener('click', openNameModal);
     $('changeNameBtn').addEventListener('click', openNameModal);
@@ -646,6 +697,7 @@
       if(i===6) prepareFinale();
     }
     function go(i){
+      if(i>=0&&!midnightUnlocked){updateMidnight();if(!midnightUnlocked)return;}
       if(i!==4&&wishFlying)resetWish();
       state.current = i; $('hero').hidden = i !== -1; $('progressWrap').hidden = i === -1;
       scenes.forEach((s,idx)=> s.hidden = idx !== i);
@@ -766,7 +818,7 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden){if(fxRAF)cancelAnimationFrame(fxRAF);fxRAF=0;particles.length=0;if(fx)fx.clearRect(0,0,fxW,fxH);if(state.music)stopMelody()}});
     $('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('saveNameBtn').click()});
     /* init */
-    function init(){ resizeFx(); addEventListener('resize', resizeFx, {passive:true}); seedBackground(); buildNav(); buildJarNotes(); buildBucket(); updateName('someone special'); go(-1); }
+    function init(){ resizeFx(); addEventListener('resize', resizeFx, {passive:true}); seedBackground(); buildNav(); buildJarNotes(); buildBucket(); updateName('someone special'); go(-1); updateMidnight(); }
     init();
   })();
   </script>
