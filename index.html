@@ -159,8 +159,6 @@
     .moon::before,.moon::after{content:""; position:absolute; border-radius:50%; background:rgba(214,187,120,.28)}
     .moon::before{width:16px;height:16px; left:20px; top:24px; box-shadow:22px 16px 0 1px rgba(214,187,120,.22), 34px -2px 0 -1px rgba(214,187,120,.18)}
     .moon::after{width:11px;height:11px; right:18px; bottom:20px; box-shadow:-18px 12px 0 2px rgba(214,187,120,.2)}
-    .wish-character{position:absolute; left:16px; bottom:0; width:170px; height:210px}
-    .wish-character svg{width:100%; height:100%}
     .hold-balloon{position:absolute; left:108px; bottom:126px; width:48px; height:88px; transform-origin:50% 100%; transition:opacity .25s ease}
     .hold-balloon::before{content:""; position:absolute; left:6px; top:0; width:36px; height:44px; border-radius:50% 50% 48% 48%; background:linear-gradient(145deg,#ffdbe9,#ff8fbc); box-shadow:0 0 18px rgba(255,145,188,.24)}
     .hold-balloon::after{content:""; position:absolute; left:23px; top:42px; width:2px; height:46px; background:rgba(255,255,255,.75)}
@@ -233,6 +231,28 @@
 .hero-card,.scene-card{min-width:0}.scene-actions .btn,.hero-actions .btn{width:min(100%,330px)}.btn:disabled{opacity:.65;cursor:default}
 #changeNameBtn{display:none}.topbar{align-items:center}
 @media(max-width:640px){.display{font-size:clamp(40px,11vw,52px)}.title{font-size:clamp(32px,9vw,42px)}.gift-stage{min-height:0}.hugger{width:45%;height:auto;aspect-ratio:180/230}.hugger.left{left:2%}.hugger.right{right:2%}.hug-scene.hug .hugger.left{transform:translateX(22%)}.hug-scene.hug .hugger.right{transform:translateX(-22%)}.hug-scene{height:220px}.wish-stage{min-height:290px}}
+
+/* Wish scene: one magical balloon, no character. */
+#wishSky{height:300px;min-height:300px;isolation:isolate;background:radial-gradient(ellipse at 75% 10%,#a6a3f21c,transparent 45%),linear-gradient(180deg,#100b2b,#2b1c4c 68%,#573254)}
+#wishSky .moon{z-index:1;box-shadow:0 0 20px #ffe7ae44,0 0 50px #ffe7ae18}
+#wishStars{position:absolute;inset:0;pointer-events:none}
+#wishStars i{transition:opacity .7s ease,transform .7s ease;transform:scale(.8);opacity:.65}
+#wishSky.magic #wishStars i{animation:wishStarGlow 2.2s ease-in-out infinite alternate;animation-delay:var(--delay,0s);box-shadow:0 0 9px #fff,0 0 16px #ffe6b0}
+@keyframes wishStarGlow{0%{opacity:.65;transform:scale(.9)}70%,100%{opacity:1;transform:scale(1.85)}}
+#holdBalloon,.floating-balloon{position:absolute;z-index:3;left:calc(50% - 27px);bottom:15px;width:54px;height:97px;pointer-events:none;transform-origin:50% 50%;transition:opacity .18s}
+#holdBalloon::before,.floating-balloon::before{width:48px;height:55px;left:3px;top:0;border-radius:51% 49% 48% 48%;background:radial-gradient(ellipse at 29% 24%,#fff5f9 0%,#ffbed9 20%,#f77ab3 59%,#ae377d 100%);box-shadow:inset -3px -4px 8px #a42a6c44,0 0 19px #ff98c54f}
+#holdBalloon::after,.floating-balloon::after{left:26px;top:54px;width:2px;height:43px;background:linear-gradient(#ffcee7,#ffcee720);transform:rotate(5deg);transform-origin:top}
+.floating-balloon{animation:wishFlight 3.6s cubic-bezier(.35,.3,.3,1) forwards}
+@keyframes wishFlight{0%{transform:translate(0,0) scale(1)}24%{transform:translate(-12px,calc(var(--rise)*-.24)) scale(.96)}48%{transform:translate(13px,calc(var(--rise)*-.48)) scale(.91)}76%{transform:translate(-6px,calc(var(--rise)*-.76)) scale(.84)}100%{transform:translate(0,calc(var(--rise)*-1)) scale(.75)}}
+#wishMagic{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.wish-trail,.wish-pop{position:absolute;left:var(--x);top:var(--y);color:var(--color);font-size:var(--size);line-height:1;opacity:0;text-shadow:0 0 7px currentColor}
+.wish-trail{animation:wishTrail .85s ease-out forwards;animation-delay:var(--delay)}
+.wish-pop{animation:wishPop 1s cubic-bezier(.12,.62,.28,1) forwards;animation-delay:var(--delay)}
+@keyframes wishTrail{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+@keyframes wishPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}}
+.wish-flash{position:absolute;left:var(--x);top:var(--y);width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,#fff9e2a0, #ffb8de45 36%,transparent 70%);animation:wishFlash .75s ease-out forwards}
+@keyframes wishFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}18%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.7)}}
+@media(prefers-reduced-motion:reduce){#wishSky.magic #wishStars i{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -403,39 +423,15 @@
         <div class="scene-card">
           <div class="chapter-chip"><span>Chapter 5</span></div>
           <h2 class="title">Make a <em>wish.</em></h2>
-          <p class="copy">Write a wish and let your balloon carry it to the stars. Your wish stays in this browser.</p>
+          <p class="copy">Make a wish and send it to the stars. It stays private in your browser.</p>
           <input class="wish-input" id="wishInput" placeholder="Type your New Year wish here..." maxlength="120"/>
           <div class="scene-actions"><button class="btn" id="wishBtn">Release balloon</button></div>
           <div class="stage wish-stage wish-sky" id="wishSky">
             <div class="moon"></div>
             <div class="wish-stars" id="wishStars"></div>
-            <div class="wish-character" aria-hidden="true">
-              <svg viewBox="0 0 170 210">
-                <defs>
-                  <linearGradient id="dressG" x1="0" x2="1">
-                    <stop stop-color="#ffb4d3"/>
-                    <stop offset="1" stop-color="#d7b2ff"/>
-                  </linearGradient>
-                </defs>
-                <ellipse cx="78" cy="198" rx="46" ry="10" fill="rgba(255,180,215,.12)"/>
-                <circle cx="64" cy="58" r="22" fill="#ffd8c7"/>
-                <path d="M47 44q17-18 34 0v9H47z" fill="#53324a"/>
-                <circle cx="55" cy="57" r="3.4" fill="#4d2c3e"/>
-                <circle cx="72" cy="57" r="3.4" fill="#4d2c3e"/>
-                <path d="M58 68q6 5 12 0" stroke="#9d6078" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <rect x="60" y="78" width="8" height="14" rx="4" fill="#ffd8c7"/>
-                <path d="M34 155 64 90 94 155z" fill="url(#dressG)"/>
-                <rect x="41" y="101" width="17" height="8" rx="4" fill="#ffd8c7" transform="rotate(-22 41 101)"/>
-                <rect x="80" y="104" width="22" height="8" rx="4" fill="#ffd8c7" transform="rotate(8 80 104)"/>
-                <rect x="56" y="154" width="9" height="36" rx="5" fill="#ffd8c7"/>
-                <rect x="72" y="154" width="9" height="36" rx="5" fill="#ffd8c7"/>
-                <ellipse cx="58" cy="193" rx="12" ry="5" fill="#ffd8c7"/>
-                <ellipse cx="82" cy="193" rx="12" ry="5" fill="#ffd8c7"/>
-              </svg>
-            </div>
-            <div class="hold-balloon" id="holdBalloon"></div>
+            <div class="hold-balloon" id="holdBalloon" aria-hidden="true"></div><div id="wishMagic" aria-hidden="true"></div>
           </div>
-          <div class="wish-message" id="wishMessage">Write your wish, then let it go into the sky.</div>
+          <div class="wish-message" id="wishMessage" role="status">Write your wish, then let it go into the sky.</div>
           <div class="wish-list" id="wishList"></div>
           <div class="scene-nav"></div>
         </div>
@@ -645,6 +641,7 @@
       if(i===6) prepareFinale();
     }
     function go(i){
+      if(i!==4&&wishFlying)resetWish();
       state.current = i; $('hero').hidden = i !== -1; $('progressWrap').hidden = i === -1;
       scenes.forEach((s,idx)=> s.hidden = idx !== i);
       if(i === -1){ $('storyProgress').style.width = '0%'; $('stepLabel').textContent = ''; window.scrollTo({top:0,behavior:'instant'}); animateHeroHeart(); return; }
@@ -693,14 +690,27 @@
       state.notesOpened.push(idx); $('jarCount').textContent = `${state.notesOpened.length} of 27 notes opened`; $('jarNoteTitle').textContent = `Note ${state.notesOpened.length}`; $('jarMessage').textContent = jarNotes[idx]; $('poppedNote').classList.add('show'); const r=$('jarWrap').getBoundingClientRect(); burst(r.left+r.width/2,r.top+68,18,['#ffdfe9','#ff9bc9','#fff4f9']);
     });
 
-    /* wish scene */
-    function addWishChip(text){ const chip=document.createElement('div'); chip.className='wish-chip'; chip.textContent=`✨ ${text}`; $('wishList').prepend(chip); while($('wishList').children.length>4) $('wishList').lastElementChild.remove(); }
+    /* Wish scene: bounded sparkle trail and a final burst. */
+    function addWishChip(text){const chip=document.createElement('div');chip.className='wish-chip';chip.textContent='✨ '+text;$('wishList').prepend(chip);while($('wishList').children.length>4)$('wishList').lastElementChild.remove()}
+    let wishTimers=[],wishFlying=false;
+    function resetWish(){wishTimers.forEach(clearTimeout);wishTimers=[];const sky=$('wishSky');sky.querySelectorAll('.floating-balloon').forEach(el=>el.remove());$('wishMagic').replaceChildren();sky.classList.remove('magic');$('holdBalloon').style.opacity='1';$('wishBtn').disabled=false;wishFlying=false;}
+    function makeSpark(kind,x,y,i,delay=0){const s=document.createElement('span');s.className=kind;s.textContent=i%3===0?'✧':i%3===1?'✦':'·';const ang=i*2.39996,dist=kind==='wish-pop'?22+(i%7)*9:8+(i%4)*7;s.style.cssText='--x:'+x+'px;--y:'+y+'px;--dx:'+Math.cos(ang)*dist+'px;--dy:'+(Math.sin(ang)*dist+(kind==='wish-trail'?18:0))+'px;--size:'+(9+(i%4)*4)+'px;--color:'+['#ffe4a9','#fff6ee','#ffadd7','#d8baff'][i%4]+';--delay:'+delay+'ms';return s}
     function releaseBalloon(text){
-      const holder = $('holdBalloon'); if(reduced){addWishChip(text);$('wishMessage').textContent='Your wish has been sent to the stars.';return} $('wishBtn').disabled=true; holder.style.opacity='0';
-      const b=document.createElement('div'); b.className='floating-balloon'; b.style.left='104px'; b.style.bottom='122px'; b.style.setProperty('--dx', ((Math.random()*90)-45)+'px'); $('wishSky').appendChild(b); setTimeout(()=>{ b.remove(); holder.style.opacity='1'; $('wishBtn').disabled=false; }, 5400);
-      addWishChip(text); $('wishMessage').textContent = `Your wish is floating toward the stars, ${personName()}.`; const r=$('wishSky').getBoundingClientRect(); burst(r.left+120,r.top+180,20,['#ff9ac8','#ffd7ea','#fff3f7','#ffe4af']);
+      if(wishFlying)return;addWishChip(text);const sky=$('wishSky'),holder=$('holdBalloon'),magic=$('wishMagic'),btn=$('wishBtn');
+      if(reduced){$('wishMessage').textContent='Your wish has been sent to the stars. ♡';return}
+      wishFlying=true;btn.disabled=true;holder.style.opacity='0';magic.replaceChildren();sky.classList.add('magic');$('wishStars').querySelectorAll('i').forEach((s,i)=>s.style.setProperty('--delay',-(i%7)*.25+'s'));
+      $('wishMessage').textContent='Your wish is floating toward the stars…';
+      const w=sky.clientWidth,ht=sky.clientHeight,rise=Math.max(90,ht-138),x=w/2,y=ht-15-97+27;
+      const balloon=document.createElement('div');balloon.className='floating-balloon';balloon.style.setProperty('--rise',rise+'px');sky.appendChild(balloon);
+      const launch=document.createDocumentFragment();for(let i=0;i<10;i++)launch.appendChild(makeSpark('wish-pop',x,y,i,i*9));magic.appendChild(launch);
+      // Sample the actual animated position so sparkles follow the balloon on every screen size.
+      for(let j=1;j<=12;j++)wishTimers.push(setTimeout(()=>{if(!wishFlying||$('wish').hidden||document.hidden)return;const r=balloon.getBoundingClientRect(),sr=sky.getBoundingClientRect();const frag=document.createDocumentFragment();for(let i=0;i<3;i++){const s=makeSpark('wish-trail',r.left-sr.left+r.width/2+(i-1)*11,r.top-sr.top+45,i+j,i*55);s.addEventListener('animationend',()=>s.remove(),{once:true});frag.appendChild(s)}magic.appendChild(frag)},j*255));
+      wishTimers.push(setTimeout(()=>{if(!wishFlying)return;const r=balloon.getBoundingClientRect(),sr=sky.getBoundingClientRect(),px=r.left-sr.left+r.width/2,py=r.top-sr.top+22;balloon.remove();magic.replaceChildren();const frag=document.createDocumentFragment();const flash=document.createElement('span');flash.className='wish-flash';flash.style.cssText='--x:'+px+'px;--y:'+py+'px';frag.appendChild(flash);for(let i=0;i<28;i++)frag.appendChild(makeSpark('wish-pop',px,py,i,(i%4)*18));magic.appendChild(frag);$('wishMessage').textContent='Your wish has reached the stars. May it come true! ♡';},3600));
+      wishTimers.push(setTimeout(resetWish,4800));
     }
-    $('wishBtn').addEventListener('click', ()=>{ const value=$('wishInput').value.trim(); if(!value){ $('wishInput').focus(); return; } state.wishHistory.unshift(value);state.wishHistory.length=Math.min(4,state.wishHistory.length); releaseBalloon(value); $('wishInput').value=''; });
+    $('wishBtn').addEventListener('click',()=>{const value=$('wishInput').value.trim();if(!value){$('wishInput').focus();return}if(wishFlying)return;state.wishHistory.unshift(value);state.wishHistory.length=Math.min(4,state.wishHistory.length);releaseBalloon(value);$('wishInput').value=''});
+    $('wishInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('wishBtn').disabled)$('wishBtn').click()});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&wishFlying)resetWish()});
 
     /* bucket */
     function buildBucket(){ const grid=$('bucketGrid'); grid.innerHTML=''; bucketItems.forEach(item=>{ const card=document.createElement('article'); card.className='bucket-card'; card.innerHTML=`<div class="bucket-head"><div><div class="eyebrow" style="font-size:11px; text-align:left">${item.icon} 2027 idea</div><h3>${item.title}</h3></div><button class="toggle">+</button></div><div class="bucket-details">${item.text}</div>`; const btn=card.querySelector('.toggle'); btn.addEventListener('click', (e)=>{ e.stopPropagation(); card.classList.toggle('open'); btn.textContent = card.classList.contains('open') ? '–' : '+'; }); card.addEventListener('click', ()=>btn.click()); grid.appendChild(card); }); }
