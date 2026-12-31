@@ -337,6 +337,47 @@
   
 body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{backdrop-filter:none;-webkit-backdrop-filter:none} .topbar{background:#39234ef5} .modal{background:#160b2ce8} .modal-card{background:linear-gradient(150deg,#80507f,#43295e)} .center-heart .heart-main{filter:none;color:#ff97c5;cursor:pointer} .center-heart::after{animation:none} .gift-lid{z-index:3}.gift-surprise{z-index:2}.gift-box.open .gift-lid{pointer-events:none}.orbit-chip:nth-child(1){top:6%;left:8%}.orbit-chip:nth-child(2){top:10%;right:8%;left:auto}.orbit-chip:nth-child(3){bottom:8%;left:14%;top:auto;right:auto}.orbit-chip:nth-child(4){bottom:12%;right:8%;left:auto}.bear-wrap{width:min(100%,330px)}.hug-stage{width:100%}.bear-head{z-index:2}.bear-arm{z-index:3}.scene-nav{display:flex;gap:10px;justify-content:space-between;grid-column:1/-1;margin-top:18px}.scene-nav button{flex:1}.scene-nav button:disabled{opacity:.35;cursor:default}.scene{scroll-margin-top:110px}.hero-art{min-height:300px}.section-nav a{font-weight:600}.name-chip{max-width:100%;overflow-wrap:anywhere}.wish-chip,.display,.title{overflow-wrap:anywhere}.jar-counter{margin:12px 0}.scene[hidden]{display:none!important} .chapter-page{animation:chapterIn .25s ease-out both}@keyframes chapterIn{from{opacity:.2;transform:translateY(7px)}to{opacity:1;transform:none}}
 @media(max-width:640px){.topbar{flex-wrap:wrap;gap:8px;position:relative;top:0}.top-actions{width:100%}.top-actions button{min-height:38px;font-size:12px;padding:0 12px}.hero-card{min-height:75svh}.scene{min-height:70svh;scroll-margin-top:15px}.section-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.orbit-chip{animation:none}.center-heart::before{animation:none}.bear-wrap{transform:scale(.86)}.hero-art{min-height:260px}.display{font-size:clamp(36px,10vw,52px)}}
+
+/* Simple, mobile-first romantic flow. Background stays visible throughout. */
+body{isolation:isolate;background:linear-gradient(145deg,#301544,#24143e 48%,#4a2048);min-height:100svh}
+body::before{z-index:-2;background:radial-gradient(ellipse at 12% 18%,#f478b33b,transparent 50%),radial-gradient(ellipse at 90% 30%,#a485f640,transparent 52%),radial-gradient(ellipse at 65% 100%,#ef8bb534,transparent 50%)}
+.sky{z-index:0;position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.bg-heart{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);display:block;color:var(--color);font:400 var(--size)/1 Arial,sans-serif;opacity:var(--alpha);transform:rotate(var(--angle));pointer-events:none;user-select:none}
+.bg-heart.drift{animation:heartDrift var(--dur) ease-in-out infinite alternate;animation-delay:var(--delay);will-change:transform}
+@keyframes heartDrift{from{transform:translate3d(0,0,0) rotate(var(--angle))}to{transform:translate3d(12px,-35px,0) rotate(calc(var(--angle) + 15deg))}}
+.app{position:relative;z-index:1;max-width:760px;padding:12px 18px 30px;min-height:100svh}
+.topbar{position:relative;top:auto;background:transparent;border:0;box-shadow:none;padding:8px 0;align-items:center;flex-wrap:nowrap;justify-content:space-between;backdrop-filter:none}
+.brand{font-size:11px;letter-spacing:.12em;color:#f7d2e9}.brand .gem{width:30px;height:30px;font-size:16px;box-shadow:none}
+.top-actions{width:auto;flex:0 0 auto;flex-wrap:nowrap}.top-actions .btn{font-size:12px;min-height:36px;padding:0 13px;background:#ffffff13;border:1px solid #ffffff33;color:#ffe8f5;box-shadow:none}
+#changeNameBtn,#openNamePrompt,.name-chip,.section-nav,.orbit-chip,.orbit-hint,.card-stack,#hugAgainBtn,#jarResetBtn,#wishSampleBtn,#finaleHeartsBtn{display:none!important}
+.progress-wrap{max-width:420px;margin:10px auto 0;text-align:center}.progress{height:4px;background:#ffffff1a;border:0}.progress span{transition:width .25s ease}.step-label{font-size:11px;letter-spacing:.08em;margin:7px 0 0;color:#e4bedf}
+.hero{padding:0}.hero-card,.scene{border-radius:28px;border:1px solid #ffe4f638;background:linear-gradient(150deg,#ffffff12,#ffffff05);box-shadow:0 16px 40px #13072033,inset 0 1px #fff2;backdrop-filter:none;min-height:0;overflow:visible}
+.hero-card{padding:24px 18px 29px;margin-top:16px;text-align:center;min-height:calc(100svh - 145px);align-content:center}
+.hero-grid{display:flex;flex-direction:column-reverse;gap:5px;align-items:center}.hero-grid>div:first-child{width:100%;max-width:500px}
+.hero-art{display:grid;min-height:0;height:auto;margin:0;place-items:center}
+.center-heart{width:165px;height:165px}.center-heart::before{inset:8px;border-radius:50%;animation:none;background:#ffffff0c}.center-heart::after{inset:23px;border-radius:50%;background:#ffffff0b;animation:none}
+.center-heart .heart-main{width:104px;height:104px;font-size:90px;color:#ff98c7;background:transparent;border:0;filter:none;text-shadow:0 5px 20px #ff77b84d;animation:beat 3s ease-in-out infinite}
+.display{font-size:clamp(44px,9vw,73px);line-height:1.06;letter-spacing:-.045em;margin:10px 0 15px}.display .year{display:block;font-size:clamp(85px,20vw,140px);background:linear-gradient(110deg,#ffdfb0,#ff9cc6,#dbc2ff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.08em;line-height:1.05}
+.eyebrow{font-size:10px;letter-spacing:.19em;color:#ffcae4}.lead,.copy{font-size:15px;line-height:1.65;color:#f0d9eb;max-width:460px;margin:0 auto}
+.hero-actions,.name-actions{justify-content:center;gap:10px;margin:18px auto 0}.hero-actions .btn,.gift-button-wrap .btn{width:min(100%,300px);min-height:51px;font-size:15px}
+.btn{background:linear-gradient(115deg,#ffdfdf,#ff99c7,#dbb7fa);color:#481138;box-shadow:0 7px 18px #ff89bd25;font-weight:800}
+.scenes{display:block;margin:12px 0 0}.scene{padding:23px 18px 18px;min-height:0;content-visibility:visible;contain-intrinsic-size:none;text-align:center;scroll-margin-top:16px;display:block}
+.scene-grid,.jar-wrap,.finale-wrap,.star-scene{display:flex;flex-direction:column;align-items:stretch;gap:18px}.scene-grid>div,.jar-wrap>div,.finale-wrap>div,.star-scene>div{min-width:0}
+.title{font-size:clamp(34px,7vw,47px);line-height:1.1;margin:7px 0 11px;letter-spacing:-.035em;text-wrap:balance}
+.gift-shell{width:min(58vw,225px);margin:0 auto}.gift-button-wrap{margin:17px auto 0}.gift-surprise{padding:6px;inset:8% 8%}.gift-surprise strong{font-size:14px}.gift-surprise .small{font-size:11px}
+.hug-stage{max-width:360px;aspect-ratio:1.4;margin:0 auto;background:#ffffff0a}.bear-wrap{height:220px}.bear{bottom:20px}.speech{min-height:24px;margin:12px 0 0}
+.constellation-card{max-width:330px;width:100%;margin:0 auto;padding:0;background:#ffffff06;border:0}#constellationCanvas{aspect-ratio:1;max-width:330px}
+#stars .message-box{min-height:0;margin-top:13px;padding:10px 12px;background:transparent;border:0;font-size:13px;color:#f1d5e9}#stars .message-box strong{display:none}
+.jar-wrap{gap:13px}.jar-stage{order:-1}.jar{width:125px;aspect-ratio:.9}.notes-cloud{inset:36px 10px 12px;gap:4px}.mini-note{height:12px}.jar::before{height:18px;top:-8px}.jar-glow{inset:8px}.jar-counter{margin:9px 0;font-size:12px}.message-box{min-height:96px;padding:13px;text-align:center;line-height:1.55}
+.wish-panel{gap:10px}.wish-input{font:inherit;text-align:center;min-height:52px;padding:12px;margin:0}.wish-sky{min-height:170px;max-width:450px;width:100%;margin:0 auto}.wish-moon{width:40px}.wish-list{gap:5px}.wish-chip{font-size:13px;padding:9px}
+.bucket-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.bucket-card{padding:12px 10px;border-radius:17px;text-align:left}.bucket-head{align-items:center;gap:5px}.bucket-card h3{font-size:14px;margin:4px 0}.bucket-card .small{display:none}.bucket-card .eyebrow{font-size:11px!important;letter-spacing:0!important}.bucket-details{font-size:12px;line-height:1.5}.toggle{width:30px;height:30px;flex:0 0 30px}
+.finale-screen{min-height:0;background:linear-gradient(155deg,#ffffff10,#ffffff04);border:1px solid #ffffff22}.finale-message{padding:18px 13px;max-width:none}.finale-message .title{font-size:32px!important}.signature{margin-top:9px;font-size:12px}.wish-box{margin-top:14px;font-size:13px;padding:11px}
+.scene-nav{display:flex;flex-direction:column;align-items:center;gap:9px;margin:22px 0 0;padding-top:15px;border-top:1px solid #ffffff18}.scene-nav .btn{width:min(100%,330px);min-height:49px;order:-1;box-shadow:none}.scene-nav .back-link{background:transparent;color:#f1cce6;font-size:12px;padding:8px 14px;min-height:32px;border:0}
+.footer-note{font-size:11px;margin:16px auto 0;opacity:.75}
+.modal{background:#180b2bde;backdrop-filter:none}.modal-card{text-align:center;max-width:360px;border-radius:26px;padding:25px 18px;background:linear-gradient(145deg,#704064,#4c2f66);box-shadow:0 15px 55px #13051d7a}.modal-card h2{font-size:32px}.input{font:inherit;text-align:center;margin-top:15px}.name-actions{flex-direction:column}.name-actions .btn{width:100%}.name-actions .ghost{min-height:34px;background:none;border:0;font-size:12px}
+@media(min-width:680px){.app{padding:18px 24px 40px}.hero-card,.scene{padding:32px 34px}.scene-grid,.star-scene,.jar-wrap,.finale-wrap{max-width:490px;margin:0 auto}.center-heart{width:190px;height:190px}.center-heart .heart-main{font-size:110px}.scene{min-height:0}.bucket-grid{max-width:540px;margin:12px auto 0}}
+@media(max-width:360px){.app{padding-inline:12px}.hero-card,.scene{padding-inline:12px}.bucket-card{padding:10px 7px}.center-heart{width:140px;height:140px}.center-heart .heart-main{font-size:75px}.brand{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.bg-heart.drift,.center-heart .heart-main{animation:none!important;will-change:auto}}
 </style>
 </head>
 <body>
@@ -345,10 +386,10 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
 
   <div class="app">
     <header class="topbar">
-      <div class="brand"><span class="gem">❤</span> New Year Celebration 2027</div>
+      <div class="brand"><span class="gem">❤</span> A little forever</div>
       <div class="top-actions">
         <button class="ghost" id="changeNameBtn">Change name</button>
-        <button class="btn" id="musicBtn">♫ Play melody</button>
+        <button class="btn" id="musicBtn">♫ Music</button>
       </div>
     </header>
 
@@ -361,9 +402,9 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
       <div class="hero-card">
         <div class="hero-grid">
           <div>
-            <div class="eyebrow">A digital love story</div>
-            <h1 class="display">A little journey for <em id="heroName">someone special</em>.</h1>
-            <p class="lead">This is not just a greeting. It is a soft, romantic New Year experience made of surprises, little wishes, glowing skies, hugs, stars and the sweetest finale.</p>
+            <div class="eyebrow">A little surprise for you</div>
+            <h1 class="display">Happy New Year<span class="year">2027</span><span id="heroName" hidden>someone special</span></h1>
+            <p class="lead">A new year, a thousand wishes, and a little love just for you.</p>
             <div class="name-chip">✨ Personalised for <strong id="chipName">someone special</strong></div>
             <div class="hero-actions">
               <button type="button" class="btn" id="startStory">Celebrate New Year ♡</button>
@@ -385,7 +426,7 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
               <div class="orbit-chip" data-hint="A whole new year of tiny magical moments.">💫</div>
               <div class="orbit-chip" data-hint="You deserve romance, warmth and smiles.">🩷</div>
               <div class="orbit-chip" data-hint="This website becomes better when it feels personal.">🌙</div>
-              <div class="heart-main" id="heroHeart">❤</div>
+              <button type="button" class="heart-main" id="heroHeart" aria-label="Send a heart">♥</button>
             </div>
             <div class="orbit-hint" id="orbitHint">Tap the floating charms around the heart.</div>
           </div>
@@ -398,8 +439,8 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
         <div class="scene-grid">
           <div>
             <div class="eyebrow">Chapter 1</div>
-            <h2 class="title">The <em>surprise box</em> opens first.</h2>
-            <p class="copy">A pretty gift box always feels special, but this one carries a little message made only for the person whose name you enter. Tap to open it and let the first magic escape.</p>
+            <h2 class="title">A gift <em>for you.</em></h2>
+            <p class="copy">Something sweet is waiting inside. Tap to open it.</p>
             <div class="card-stack">
               <div class="mini-card"><strong>Inside the box</strong><div class="small">A glowing message, sweet sparkles and a soft beginning to the story.</div></div>
               <div class="mini-card"><strong>Best feeling</strong><div class="small">It feels like unwrapping a tiny, romantic secret.</div></div>
@@ -430,13 +471,13 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
         <div class="scene-grid">
           <div>
             <div class="eyebrow">Chapter 2</div>
-            <h2 class="title">A soft <em>virtual hug</em>, anytime.</h2>
-            <p class="copy">Whenever the world feels a little too heavy, here is a gentle hug waiting just for you.</p>
+            <h2 class="title">A little <em>hug.</em></h2>
+            <p class="copy">Sending you a little warmth, wherever you are.</p>
             <div class="hero-actions">
               <button class="btn" id="hugBtn">I need a hug</button>
               <button class="ghost" id="hugAgainBtn">Another one</button>
             </div>
-            <div class="speech" id="hugSpeech">Press the button and the teddy couple will hug.</div>
+            <div class="speech" id="hugSpeech">A hug is only a tap away.</div>
           </div>
           <div>
             <div class="hug-stage">
@@ -472,8 +513,8 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
         <div class="star-scene">
           <div>
             <div class="eyebrow">Chapter 3</div>
-            <h2 class="title">Let her name <em>glow in the stars</em>.</h2>
-            <p class="copy">Somewhere among a thousand stars, there is a little corner of the sky that belongs to you.</p>
+            <h2 class="title">Your name <em>in the stars.</em></h2>
+            <p class="copy">A little corner of the universe, just for you.</p>
             <div class="message-box">
               <strong>Current constellation</strong>
               <div id="constellationCopy">A sky full of stars softly spelling love for someone special.</div>
@@ -489,8 +530,8 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
         <div class="jar-wrap">
           <div>
             <div class="eyebrow">Chapter 4</div>
-            <h2 class="title">A <em>jar of happiness</em> with 27 notes.</h2>
-            <p class="copy">Twenty-seven little reminders that you deserve happiness, kindness and all the lovely things life can bring.</p>
+            <h2 class="title">A jar of <em>happiness.</em></h2>
+            <p class="copy">27 tiny love notes. Pick one whenever you need a smile.</p>
             <div class="hero-actions">
               <button class="btn" id="jarBtn">Open a note</button>
               <button class="ghost" id="jarResetBtn">Reset notes</button>
@@ -515,8 +556,8 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
           <div class="wish-panel">
             <div>
               <div class="eyebrow">Chapter 5</div>
-              <h2 class="title">Write a wish and <em>send a lantern</em>.</h2>
-              <p class="copy">Make a wish for the year ahead and let its light drift toward the stars. Your wish stays in this browser session.</p>
+              <h2 class="title">Make a <em>wish.</em></h2>
+              <p class="copy">Write your wish and send it to the stars. It stays private in your browser.</p>
             </div>
             <input class="wish-input" id="wishInput" placeholder="Type your New Year wish here..." maxlength="120" />
             <div class="hero-actions">
@@ -535,8 +576,8 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
       <section class="scene" id="bucket" data-step="6" data-title="Our 2027 bucket list">
         <div>
           <div class="eyebrow">Chapter 6</div>
-          <h2 class="title">Our <em>2027 bucket list</em>.</h2>
-          <p class="copy" style="margin-bottom:18px">Interactive cards for dates, adventures and memories we want to create. Tap a plus button to open the details.</p>
+          <h2 class="title">Little dreams <em>for 2027.</em></h2>
+          <p class="copy" style="margin-bottom:18px">Tap a card to discover a little dream for the year ahead.</p>
           <div class="bucket-grid" id="bucketGrid"></div>
         </div>
       </section>
@@ -545,10 +586,10 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
         <div class="finale-wrap">
           <div>
             <div class="eyebrow">Chapter 7</div>
-            <h2 class="title">A cinematic <em>grand finale</em>.</h2>
-            <p class="copy">This final scene brings fireworks, roses, a personalized message and a soft melody. It is meant to feel like the ending of a romantic little movie.</p>
+            <h2 class="title">One last <em>surprise.</em></h2>
+            <p class="copy">May this year bring you a heart full of happiness.</p>
             <div class="hero-actions">
-              <button class="btn" id="finaleBtn">Start the finale</button>
+              <button class="btn" id="finaleBtn">Celebrate with me ♥</button>
               <button class="ghost" id="finaleHeartsBtn">More hearts</button>
             </div>
             <div class="signature" id="finaleStatus">Ready when you are.</div>
@@ -573,14 +614,14 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
   </div>
 
   <div class="modal" id="nameModal" aria-hidden="true">
-    <div class="modal-card">
-      <div class="eyebrow">Personalize the story</div>
-      <h2>Who is this for?</h2>
-      <p class="small">Enter the name once and the whole experience becomes more romantic and personal.</p>
-      <input class="input" id="nameInput" placeholder="Enter her name" maxlength="26" />
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Enter your name">
+      <div class="eyebrow">A little love, just for you</div>
+      <h2>What’s your name?</h2>
+      <p class="small">Let’s make your New Year a little more special.</p>
+      <input class="input" id="nameInput" placeholder="Your name" autocomplete="given-name" aria-label="Your name" maxlength="26" />
       <div class="name-actions">
-        <button class="btn" id="saveNameBtn">Save name</button>
-        <button class="ghost" id="skipNameBtn">Skip for now</button>
+        <button class="btn" id="saveNameBtn">Continue ♥</button>
+        <button class="ghost" id="skipNameBtn">Continue without a name</button>
       </div>
     </div>
   </div>
@@ -650,7 +691,7 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
 
     function seedSky(){
       const sky = $('sky');
-      const total = coarse ? 22 : 38;
+      const total = coarse ? 15 : 24;
       const frag = document.createDocumentFragment();
       for(let i=0;i<total;i++){
         const star = document.createElement('i');
@@ -663,7 +704,8 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
         star.style.opacity = .25 + Math.random()*.7;
         frag.appendChild(star);
       }
-      sky.appendChild(frag);
+      const positions=[[5,5,48,-22],[82,7,34,14],[8,22,34,18],[87,28,55,-14],[21,39,25,-15],[74,45,31,16],[3,56,58,-18],[87,64,39,14],[12,78,37,14],[78,82,52,-16],[36,8,22,9],[55,74,25,-12],[45,33,19,17],[31,62,27,-20],[6,94,35,8],[88,94,26,-12]];
+      positions.forEach(([x,y,size,angle],i)=>{const heart=document.createElement('span');heart.className='bg-heart'+(i%2===0?' drift':'');heart.textContent=i%3===0?'♡':'♥';heart.style.cssText='--x:'+x+'%;--y:'+y+'%;--size:'+size+'px;--angle:'+angle+'deg;--alpha:'+(i%3===0?.40:.27)+';--color:'+['#ff9dc7','#ffc5e4','#d0a2ff','#ff91bb'][i%4]+';--dur:'+(7+i%5)+'s;--delay:-'+(i%7)+'s';frag.appendChild(heart)});sky.appendChild(frag);
     }
 
     // Smooth particle engine
@@ -696,8 +738,8 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
         p.age = 0;
         const angle = Math.random()*Math.PI*2;
         const speed = mode === 'firework' ? 110 + Math.random()*180 : 55 + Math.random()*110;
-        p.vx = Math.cos(angle) * speed;
-        p.vy = Math.sin(angle) * speed - (mode === 'finale' ? 20 : 0);
+        p.vx = mode==='finale'?(cw*.5-x)*(.65+Math.random()*.35)+Math.cos(angle)*70:Math.cos(angle)*speed;
+        p.vy = mode==='finale'?(ch*.5-y)*(.65+Math.random()*.35)+Math.sin(angle)*70:Math.sin(angle)*speed;
         p.gravity = mode === 'firework' ? 28 : 38;
         p.size = mode === 'firework' ? 16 + Math.random()*12 : 12 + Math.random()*10;
         p.color = colors[(Math.random()*colors.length)|0];
@@ -763,9 +805,10 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
 
     let startRequested=false; $('startStory').addEventListener('click',()=>{startRequested=true;openNameModal()}); $('openNamePrompt').addEventListener('click', openNameModal);
     $('changeNameBtn').addEventListener('click', openNameModal);
-    function enterStory(){if(!startRequested)return;startRequested=false;document.getElementById('gift').scrollIntoView({behavior:reduced?'auto':'smooth'});for(let i=0;i<4;i++)spawn(i%2?innerWidth:0,i<2?innerHeight*.35:innerHeight*.75,20,'finale')} $('skipNameBtn').addEventListener('click',()=>{closeNameModal();enterStory()});
+    function enterStory(){if(!startRequested)return;startRequested=false;for(let i=0;i<4;i++)spawn(i%2?innerWidth-8:8,i<2?innerHeight*.12:innerHeight*.88,14,'finale')} $('skipNameBtn').addEventListener('click',()=>{closeNameModal();enterStory()});
     $('saveNameBtn').addEventListener('click', () => { updateName($('nameInput').value); closeNameModal(); if(startRequested)enterStory();else pulseAt($('heroHeart'),16); });
 
+    $('heroHeart').addEventListener('click',()=>pulseAt($('heroHeart'),24));
     // Orbit chips
     document.querySelectorAll('.orbit-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
@@ -773,19 +816,6 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
         pulseAt(chip, 14);
       });
     });
-
-    // Story progress
-    const sceneSections = [...document.querySelectorAll('.scene')];
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter(entry => entry.isIntersecting)
-        .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if(!visible) return;
-      const step = Number(visible.target.dataset.step || '1');
-      $('storyProgress').style.width = (step / 7 * 100) + '%';
-      $('stepLabel').textContent = `Chapter ${step} of 7 · ${chapterNames[step-1]}`;
-    }, { threshold:[.35,.5,.65] });
-    sceneSections.forEach(section => observer.observe(section));
 
     // Gift box
     const giftBox = $('giftBox');
@@ -797,6 +827,7 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
       pulseAt($('giftBtn'), giftOpened ? 26 : 10, giftOpened ? 'firework' : 'burst');
     });
 
+    giftBox.addEventListener('click',()=>{if(!giftOpened)$('giftBtn').click()});
     // Hug scene
     const hugMessages = [
       'A soft teddy hug, just for you 🤍',
@@ -904,7 +935,7 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
       $('jarCount').textContent = `${state.notesOpened.length} of 27 notes opened`;
       pulseAt($('jarVisual'), 18);
     }
-    $('jarBtn').addEventListener('click', nextJarNote);
+    $('jarBtn').addEventListener('click', nextJarNote); $('jarVisual').addEventListener('click',nextJarNote);
     $('jarResetBtn').addEventListener('click', () => {
       state.notesOpened = [];
       $('jarMessageBox').querySelector('strong').textContent = 'First note';
@@ -973,10 +1004,10 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
           </div>
           <div class="bucket-details">${item.text}</div>
         `;
-        const btn = card.querySelector('.toggle');
+        const btn = card.querySelector('.toggle');btn.setAttribute('aria-expanded','false');card.addEventListener('click',e=>{if(!e.target.closest('button'))btn.click()});
         btn.addEventListener('click', () => {
           card.classList.toggle('open');
-          btn.textContent = card.classList.contains('open') ? '–' : '+';
+          btn.textContent = card.classList.contains('open') ? '–' : '+';btn.setAttribute('aria-expanded',String(card.classList.contains('open')));
           pulseAt(btn, 12);
         });
         grid.appendChild(card);
@@ -991,7 +1022,7 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
     function stopMelody(){
       state.music = false;
       clearTimeout(melodyTimer);
-      $('musicBtn').textContent = '♫ Play melody';
+      $('musicBtn').textContent = '♫ Music';
     }
     function playTone(freq, duration = 240){
       if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1019,7 +1050,7 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
         if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if(audioCtx.state === 'suspended') await audioCtx.resume();
         state.music = true;
-        $('musicBtn').textContent = '❚❚ Pause melody';
+        $('musicBtn').textContent = 'Ⅱ Pause';
         melodyLoop();
       }catch{
         $('musicBtn').textContent = 'Audio unavailable';
@@ -1085,11 +1116,12 @@ body{isolation:isolate} .hero-card,.scene,.letter-card,.panel,.topbar,.modal{bac
   })();
   </script>
 <script>
-(()=>{const pages=[...document.querySelectorAll('.scene')],hero=document.getElementById('hero');let current=-1;
-function go(i){i=Math.max(-1,Math.min(pages.length-1,i));current=i;hero.hidden=i!==-1;hero.style.display=i===-1?'':'none';pages.forEach((p,k)=>{p.hidden=k!==i;p.classList.toggle('chapter-page',k===i)});document.getElementById('storyProgress').style.width=(Math.max(0,i+1)/7*100)+'%';document.getElementById('stepLabel').textContent=i<0?'Seven little surprises await ♡':'Chapter '+(i+1)+' of 7 · '+pages[i].dataset.title;window.scrollTo({top:0,behavior:'instant'});}
-pages.forEach((p,i)=>{const nav=document.createElement('div');nav.className='scene-nav';const back=document.createElement('button'),next=document.createElement('button');back.className='ghost';next.className='btn';back.textContent=i===0?'← Home':'← Previous';next.textContent=i===6?'Start again ♡':'Next chapter →';back.onclick=()=>go(i-1);next.onclick=()=>go(i===6?-1:i+1);nav.append(back,next);p.append(nav)});
-document.querySelectorAll('.section-nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(pages.findIndex(p=>'#'+p.id===a.getAttribute('href')))}));
-const nameModal=document.getElementById('nameModal');let launch=false;document.getElementById('startStory').addEventListener('click',()=>launch=true);for(const id of ['saveNameBtn','skipNameBtn'])document.getElementById(id).addEventListener('click',()=>{if(launch){launch=false;go(0)}});document.getElementById('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('saveNameBtn').click()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nameModal.classList.contains('show')){launch=false;document.getElementById('skipNameBtn').click()}});
-let touch=null;document.addEventListener('touchstart',e=>{if(current<0||e.target.closest('button,input,a')||nameModal.classList.contains('show')){touch=null;return}touch=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});document.addEventListener('touchend',e=>{if(!touch)return;const dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];touch=null;if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.6)go(current+(dx<0?1:-1))},{passive:true});go(-1);})();
-</script></body>
-</html>
+(()=>{const by=id=>document.getElementById(id),pages=[...document.querySelectorAll('.scene')],hero=by('hero');let current=-1,launch=false;
+const labels=['A gift for you','A little hug','Your name in the stars','A jar of happiness','Make a wish','Little dreams','One last surprise'];
+function go(i){i=Math.max(-1,Math.min(pages.length-1,i));current=i;hero.hidden=i!==-1;hero.style.display=i===-1?'':'none';pages.forEach((p,k)=>{p.hidden=k!==i;p.classList.toggle('chapter-page',k===i)});document.querySelector('.progress-wrap').hidden=i<0;by('storyProgress').style.width=(Math.max(0,i+1)/7*100)+'%';by('stepLabel').textContent=i<0?'':'Surprise '+(i+1)+' of 7';window.scrollTo({top:0,behavior:'instant'});}
+pages.forEach((p,i)=>{const nav=document.createElement('div');nav.className='scene-nav';const back=document.createElement('button'),next=document.createElement('button');back.className='back-link';next.className='btn';back.textContent=i===0?'← Home':'← Back';next.textContent=i===6?'Back to the beginning ♡':'Next surprise →';back.onclick=()=>go(i-1);next.onclick=()=>go(i===6?-1:i+1);nav.append(back,next);p.append(nav)});
+by('startStory').addEventListener('click',()=>launch=true);
+for(const id of ['saveNameBtn','skipNameBtn'])by(id).addEventListener('click',()=>{if(launch){launch=false;const name=by('heroName').textContent;if(name!=='someone special'){pages[0].querySelector('.eyebrow').textContent='Happy New Year, '+name+' ♡'}else pages[0].querySelector('.eyebrow').textContent='Happy New Year ♡';go(0)}});
+by('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')by('saveNameBtn').click()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&by('nameModal').classList.contains('show')){launch=false;by('nameModal').classList.remove('show');by('nameModal').setAttribute('aria-hidden','true');by('startStory').focus()}});
+let touch=null;document.addEventListener('touchstart',e=>{if(current<0||e.target.closest('button,input,a')||by('nameModal').classList.contains('show')){touch=null;return}touch=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});document.addEventListener('touchend',e=>{if(!touch)return;const dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];touch=null;if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.6)go(current+(dx<0?1:-1))},{passive:true});go(-1);})();
+</script></body></html>
