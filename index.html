@@ -349,7 +349,7 @@ body::before{z-index:-2;background:radial-gradient(ellipse at 12% 18%,#f478b33b,
 .topbar{position:relative;top:auto;background:transparent;border:0;box-shadow:none;padding:8px 0;align-items:center;flex-wrap:nowrap;justify-content:space-between;backdrop-filter:none}
 .brand{font-size:11px;letter-spacing:.12em;color:#f7d2e9}.brand .gem{width:30px;height:30px;font-size:16px;box-shadow:none}
 .top-actions{width:auto;flex:0 0 auto;flex-wrap:nowrap}.top-actions .btn{font-size:12px;min-height:36px;padding:0 13px;background:#ffffff13;border:1px solid #ffffff33;color:#ffe8f5;box-shadow:none}
-#changeNameBtn,#openNamePrompt,.name-chip,.section-nav,.orbit-chip,.orbit-hint,.card-stack,#hugAgainBtn,#jarResetBtn,#wishSampleBtn,#finaleHeartsBtn{display:none!important}
+#changeNameBtn,#openNamePrompt,.name-chip,.section-nav,.orbit-chip,.orbit-hint,.card-stack,#hugAgainBtn,#jarResetBtn,#wishSampleBtn,#__unusedFinalButton{display:none!important}
 .progress-wrap{max-width:420px;margin:10px auto 0;text-align:center}.progress{height:4px;background:#ffffff1a;border:0}.progress span{transition:width .25s ease}.step-label{font-size:11px;letter-spacing:.08em;margin:7px 0 0;color:#e4bedf}
 .hero{padding:0}.hero-card,.scene{border-radius:28px;border:1px solid #ffe4f638;background:linear-gradient(150deg,#ffffff12,#ffffff05);box-shadow:0 16px 40px #13072033,inset 0 1px #fff2;backdrop-filter:none;min-height:0;overflow:visible}
 .hero-card{padding:24px 18px 29px;margin-top:16px;text-align:center;min-height:calc(100svh - 145px);align-content:center}
@@ -378,6 +378,19 @@ body::before{z-index:-2;background:radial-gradient(ellipse at 12% 18%,#f478b33b,
 @media(min-width:680px){.app{padding:18px 24px 40px}.hero-card,.scene{padding:32px 34px}.scene-grid,.star-scene,.jar-wrap,.finale-wrap{max-width:490px;margin:0 auto}.center-heart{width:190px;height:190px}.center-heart .heart-main{font-size:110px}.scene{min-height:0}.bucket-grid{max-width:540px;margin:12px auto 0}}
 @media(max-width:360px){.app{padding-inline:12px}.hero-card,.scene{padding-inline:12px}.bucket-card{padding:10px 7px}.center-heart{width:140px;height:140px}.center-heart .heart-main{font-size:75px}.brand{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.bg-heart.drift,.center-heart .heart-main{animation:none!important;will-change:auto}}
+
+/* A quiet, cinematic ending; motion is short-lived, and the rest stays still. */
+#finale{background:linear-gradient(155deg,#291438d9,#1a1030df);padding:23px 15px 18px}
+.finale-intro{padding:24px 0 12px;text-align:center}.finale-intro .title{font-size:clamp(42px,9vw,64px)}.final-envelope{display:block;width:min(72vw,245px);margin:17px auto 12px;padding:0;background:transparent;border:0;box-shadow:none;cursor:pointer;transition:transform .2s;animation:letterFloat 3.5s ease-in-out infinite}
+.final-envelope svg{width:100%;display:block}.final-envelope:hover{transform:scale(1.04)}@keyframes letterFloat{50%{transform:translateY(-5px)}}.finale-intro .btn{min-height:51px;width:min(100%,320px)}.finale-hint{margin:14px auto 0;opacity:.8}
+#finaleReveal[hidden],#finaleIntro[hidden]{display:none!important}#finaleReveal{animation:finalAppear .55s ease both}@keyframes finalAppear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#finale .finale-screen{border:1px solid #ffdbed36;border-radius:24px;background:radial-gradient(ellipse at 50% 6%,#66335c77,transparent 62%),linear-gradient(150deg,#301c4a,#21132e);overflow:hidden;position:relative}
+.final-sky{position:relative;width:100%;aspect-ratio:16/9;max-width:540px;margin:auto}.final-sky canvas{display:block;width:100%;height:100%;pointer-events:none}.final-heart-name{position:absolute;top:34%;left:24%;width:52%;text-align:center;color:#ffe3f1;pointer-events:none;display:grid;gap:3px;justify-items:center;opacity:0;transition:opacity .7s ease}.final-heart-name.show{opacity:1}.final-heart-name span{font-size:8px;letter-spacing:.18em;color:#f8cde5}.final-heart-name strong{font-family:"Playfair Display",Georgia,serif;font-size:clamp(18px,5vw,36px);font-weight:600;line-height:1.1;overflow-wrap:anywhere}.final-heart-name small{font-size:15px;color:#ffb4d8}
+#finale .finale-message{position:relative;text-align:center;padding:0 18px 23px}.final-title{margin:9px 0 13px!important;font-size:clamp(31px,7.4vw,47px)!important;overflow-wrap:anywhere}.final-quote{font-family:"Playfair Display",Georgia,serif;font-size:clamp(19px,4.5vw,25px);line-height:1.45;color:#ffe1f0;margin:0 auto 16px;max-width:490px}
+.letter-copy{position:relative;color:#efd8e9;font-size:14px;line-height:1.75;max-width:490px;margin:auto;text-align:center}.letter-copy p{margin:0 auto 12px}.letter-copy .final-signature{font-family:Georgia,serif;font-style:italic;font-size:19px;color:#ffd3e5;margin:16px 0 20px}.letter-copy.typing p{opacity:0;transform:translateY(4px)}.letter-copy.typing p.revealed{animation:letterLine .65s ease both}@keyframes letterLine{to{opacity:1;transform:none}}
+.moment{border-top:1px solid #f8cee626;padding-top:17px;display:grid;gap:5px}.moment span{font-size:9px;letter-spacing:.12em;color:#efbcdb}.moment strong{font-size:13px;font-weight:600;color:#fff1f8}.moment small{font-size:11px;color:#d6b4cf}.keepsake-panel{display:flex;align-items:center;text-align:left;gap:13px;padding:13px;margin:15px 0 11px;background:#ffffff0b;border:1px solid #fff2;border-radius:17px}.keepsake-art{display:grid;place-items:center;flex:0 0 70px;aspect-ratio:4/5;border:1px solid #f7c7d977;border-radius:9px;background:linear-gradient(145deg,#f8d1e2,#bf9bd9);color:#703965;box-shadow:0 6px 12px #14071e55;transform:rotate(-4deg);padding:5px}.keepsake-art span{font-size:24px;line-height:1}.keepsake-art b{font-family:Georgia,serif;font-size:17px}.keepsake-art small{font-size:7px;letter-spacing:.12em}.keepsake-text strong{font-size:14px}.keepsake-text p{font-size:12px;line-height:1.5;color:#e3c3dc;margin:5px 0 0}.save-memory{width:100%;min-height:51px;max-width:420px;margin:auto}.final-replay{display:inline-flex!important;color:#f7cee5;background:transparent;border:0;min-height:36px;padding:9px 14px;font-size:12px}#memoryStatus{margin:8px auto 0;min-height:0}#finale .scene-nav{margin-top:11px}#finale .scene-nav .btn{background:transparent;color:#efc7e1;font-size:12px;min-height:36px;border:0;box-shadow:none}#finale .scene-nav .back-link{order:0}
+@media(min-width:680px){#finale{padding:30px 35px}.finale-intro{padding:36px 0}.finale-screen{max-width:560px;margin:auto}.keepsake-panel{max-width:420px;margin:16px auto 12px}.letter-copy{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.final-envelope,#finaleReveal,.letter-copy.typing p.revealed{animation:none!important}.letter-copy.typing p{opacity:1;transform:none}.final-heart-name{transition:none}}
 </style>
 </head>
 <body>
@@ -583,31 +596,54 @@ body::before{z-index:-2;background:radial-gradient(ellipse at 12% 18%,#f478b33b,
       </section>
 
       <section class="scene" id="finale" data-step="7" data-title="The grand finale">
-        <div class="finale-wrap">
-          <div>
-            <div class="eyebrow">Chapter 7</div>
-            <h2 class="title">One last <em>surprise.</em></h2>
-            <p class="copy">May this year bring you a heart full of happiness.</p>
-            <div class="hero-actions">
-              <button class="btn" id="finaleBtn">Celebrate with me ♥</button>
-              <button class="ghost" id="finaleHeartsBtn">More hearts</button>
-            </div>
-            <div class="signature" id="finaleStatus">Ready when you are.</div>
-          </div>
-          <div class="finale-screen">
-            <div class="rose-rain" id="roseRain"></div>
-            <div class="finale-message">
-              <div class="eyebrow">Final message</div>
-              <h3 class="title" style="font-size:40px; margin-top:8px">Happy New Year, <em id="finaleName">beautiful</em>.</h3>
-              <p class="copy" id="finaleCopy">May your 2027 be soft on your heart, kind to your dreams and full of the kind of love that feels safe, bright and real.</p>
-              <div class="wish-box">
-                <strong>A promise for 2027</strong>
-                <div id="promiseText">A thousand small reasons to smile, one after another.</div>
-              </div>
-            </div>
-          </div>
+  <div id="finaleIntro" class="finale-intro">
+    <div class="eyebrow">One last thing…</div>
+    <h2 class="title">Before you <em>go.</em></h2>
+    <p class="copy">There's something I want you to know.</p>
+    <button type="button" class="final-envelope" id="envelopeFinal" aria-label="Open your secret letter">
+      <svg viewBox="0 0 240 174" aria-hidden="true">
+        <defs><linearGradient id="envBody" x2="1" y2="1"><stop stop-color="#fff1e7"/><stop offset="1" stop-color="#e89cbf"/></linearGradient><linearGradient id="envFlap" x2="0" y2="1"><stop stop-color="#ffe7ef"/><stop offset="1" stop-color="#f5b8d5"/></linearGradient><linearGradient id="envSeal" x2="1" y2="1"><stop stop-color="#ff9ec7"/><stop offset="1" stop-color="#b63d7c"/></linearGradient></defs>
+        <path d="M13 48Q13 37 25 37H215Q227 37 227 48V151Q227 163 215 163H25Q13 163 13 151Z" fill="url(#envBody)" stroke="#ffe9ef" stroke-width="1.6"/>
+        <path d="M14 151 94 94Q120 78 146 94L226 151" fill="none" stroke="#bd719d" stroke-width="1.5" opacity=".65"/>
+        <path d="M15 43 107 114Q120 124 133 114L225 43" fill="url(#envFlap)" stroke="#c98baa" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="120" cy="113" r="23" fill="url(#envSeal)" stroke="#ffd2e5" stroke-width="1.4"/>
+        <path d="M120 125C89 105 114 91 120 103 126 91 151 105 120 125Z" fill="#ffedf4"/>
+        <path d="M48 22l5 11 11 4-11 5-5 11-4-11-11-5 11-4Z M196 10l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#ffe6ac"/>
+      </svg>
+    </button>
+    <button class="btn" id="finaleBtn">Open my secret letter ♡</button>
+    <p class="small finale-hint">A little memory to take with you.</p>
+  </div>
+  <div id="finaleReveal" hidden>
+    <div class="finale-screen">
+      <div class="rose-rain" id="roseRain" aria-hidden="true"></div>
+      <div class="final-sky">
+        <canvas id="finalHeartCanvas" width="640" height="360" aria-hidden="true"></canvas>
+        <div class="final-heart-name"><span>JUST FOR YOU</span><strong id="finalHeartName">beautiful</strong><small>♡</small></div>
+      </div>
+      <div class="finale-message">
+        <div class="eyebrow">A letter from the heart</div>
+        <h3 class="title final-title">Happy New Year,<br><em id="finaleName">beautiful</em>.</h3>
+        <p class="final-quote">The world has billions of people, but this little universe was made for you.</p>
+        <div class="letter-copy" id="finalLetterWrap">
+          <p id="finaleCopy">May your 2027 be soft on your heart, kind to your dreams and full of the kind of love that feels safe, bright and real.</p>
+          <p>I hope that whenever life feels difficult, you remember how worthy you are of happiness, genuine love and all the beautiful things your heart quietly wishes for.</p>
+          <p>May Allah protect your smile, fulfill your dreams and make this your most beautiful year yet.</p>
+          <p class="final-signature">With love, always. ♡</p>
         </div>
-      </section>
+        <div class="moment"><span>✧ A MOMENT THAT BELONGS TO YOU ✧</span><strong id="finalMoment">A beautiful new beginning</strong><small id="momentZone"></small></div>
+      </div>
+    </div>
+    <div class="keepsake-panel">
+      <div class="keepsake-art" aria-hidden="true"><span>♡</span><b>2027</b><small>FOR YOU</small></div>
+      <div class="keepsake-text"><strong>A little piece of this moment</strong><p>Keep your personalized New Year card forever.</p></div>
+    </div>
+    <button class="btn save-memory" id="saveMemoryBtn">♡ Save my little memory</button>
+    <p id="memoryStatus" class="small" role="status"></p>
+    <button id="finaleHeartsBtn" class="final-replay" type="button">Replay the magic ✧</button>
+    <div id="finaleStatus" hidden></div><span id="promiseText" hidden></span>
+  </div>
+</section>
     </main>
 
     <p class="footer-note">Made with love · Here's to a beautiful 2027 ♡</p>
@@ -786,7 +822,7 @@ body::before{z-index:-2;background:radial-gradient(ellipse at 12% 18%,#f478b33b,
       $('chipName').textContent = state.name;
       $('giftMessage').textContent = `For ${state.name} — because some people deserve magic.`;
       $('constellationCopy').textContent = `A sky full of stars softly spelling love for ${state.name}.`;
-      $('finaleName').textContent = state.name;
+      $('finaleName').textContent = state.name==='someone special'?'beautiful':state.name; $('finalHeartName').textContent=state.name==='someone special'?'Beautiful':state.name;
       $('finaleCopy').textContent = `May your 2027 be soft on your heart, kind to your dreams and full of the kind of love that feels safe, bright and real, ${state.name}.`;
       $('promiseText').textContent = `For ${state.name}: a thousand small reasons to smile, one after another.`;
       drawConstellation();
@@ -1057,38 +1093,32 @@ body::before{z-index:-2;background:radial-gradient(ellipse at 12% 18%,#f478b33b,
       }
     });
 
-    // Finale
-    function rainRoses(){
-      const zone = $('roseRain');zone.replaceChildren();if(reduced)return;
-      for(let i=0;i<12;i++){
-        const rose = document.createElement('span');
-        rose.className = 'rose';
-        rose.textContent = i % 2 ? '🌹' : '❤';
-        rose.style.left = Math.random()*100 + '%';
-        rose.style.animationDelay = (i * .12) + 's';
-        zone.appendChild(rose);
-        setTimeout(() => rose.remove(), 6500);
-      }
-    }
-    function finaleBurst(){
-      const target = $('finale');
-      const rect = target.getBoundingClientRect();
-      const points = [
-        [rect.left + rect.width*.24, rect.top + rect.height*.35],
-        [rect.left + rect.width*.56, rect.top + rect.height*.28],
-        [rect.left + rect.width*.74, rect.top + rect.height*.42]
-      ];
-      points.forEach((p, i) => setTimeout(() => spawn(p[0], p[1], coarse ? 24 : 42, 'firework'), i * 280));
-    }
-    function startFinale(){
-      $('finaleStatus').textContent = `Happy New Year, ${state.name}. The finale is live.`;
-      rainRoses();
-      finaleBurst();
-      if(!state.music) $('musicBtn').click();
-    }
-    $('finaleBtn').addEventListener('click', startFinale);
-    $('finaleHeartsBtn').addEventListener('click', () => pulseAt($('finaleHeartsBtn'), 26, 'finale'));
 
+    // Finale: a single short canvas sequence, a personal letter, and a local PNG keepsake.
+    const finalCanvas=$('finalHeartCanvas'),finalCtx=finalCanvas.getContext('2d');
+    const finalName=()=>state.name==='someone special'?'Beautiful':state.name;
+    let finalFrame=0,letterTimers=[],fireTimers=[],moment=null,openedFinal=false;
+    const heartColors=['#ff8dbb','#ffc5df','#ffdbe8','#d5a9ff','#ffe2a2'];
+    const heartSprites=heartColors.map(color=>{const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');if(x){x.fillStyle=color;x.beginPath();x.moveTo(24,41);x.bezierCurveTo(6,30,0,16,7,9);x.bezierCurveTo(13,2,21,5,24,13);x.bezierCurveTo(28,5,36,2,42,9);x.bezierCurveTo(49,16,42,30,24,41);x.fill()}return c});
+    function heartPoint(t){return [16*Math.pow(Math.sin(t),3),-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))]}
+    function heartParticles(){const n=coarse?104:168;return Array.from({length:n},(_,i)=>{const t=i/n*Math.PI*2,[x,y]=heartPoint(t),side=i%4;return {x0:side===0?-16:side===1?656:Math.random()*640,y0:side===2?-16:side===3?376:Math.random()*360,x:320+x*8.4,y:158+y*8.4,size:9+(i%4)*2.2,color:i%5,delay:(i%9)*.026}})}
+    function drawHeart(dots,progress){if(!finalCtx)return;const c=finalCtx;c.clearRect(0,0,640,360);for(let i=0;i<36;i++){const x=(i*83+31)%640,y=(i*113+21)%340;c.globalAlpha=.18+(i%4)*.1;c.fillStyle='#ffe9f2';c.beginPath();c.arc(x,y,1+(i%3)*.45,0,Math.PI*2);c.fill()}for(const d of dots){const t=Math.max(0,Math.min(1,(progress-d.delay)/(1-d.delay))),e=1-Math.pow(1-t,3);const x=d.x0+(d.x-d.x0)*e,y=d.y0+(d.y-d.y0)*e;c.globalAlpha=.25+.75*e;c.drawImage(heartSprites[d.color],x-d.size/2,y-d.size/2,d.size,d.size)}c.globalAlpha=1}
+    function stopFinalAnimation(){if(finalFrame)cancelAnimationFrame(finalFrame);finalFrame=0;letterTimers.forEach(clearTimeout);fireTimers.forEach(clearTimeout);letterTimers=[];fireTimers=[]}
+    function animateFinalHeart(){if(finalFrame)cancelAnimationFrame(finalFrame);const dots=heartParticles();const name=$('finalHeartName').parentElement;name.classList.remove('show');if(reduced||!finalCtx){drawHeart(dots,1);name.classList.add('show');return}let start=0;function step(ts){if(document.hidden||$('finale').hidden){finalFrame=0;drawHeart(dots,1);name.classList.add('show');return}if(!start)start=ts;const p=Math.min(1,(ts-start)/1550);drawHeart(dots,p);if(p>.7)name.classList.add('show');if(p<1)finalFrame=requestAnimationFrame(step);else{finalFrame=0;name.classList.add('show')}}finalFrame=requestAnimationFrame(step)}
+    function letterReveal(){const wrap=$('finalLetterWrap'),paragraphs=[...wrap.querySelectorAll('p')];wrap.classList.remove('typing');paragraphs.forEach(p=>p.classList.remove('revealed'));if(reduced)return;wrap.classList.add('typing');paragraphs.forEach((p,i)=>letterTimers.push(setTimeout(()=>p.classList.add('revealed'),300+i*430)));letterTimers.push(setTimeout(()=>wrap.classList.remove('typing'),2400))}
+    function rainRoses(){const zone=$('roseRain');zone.replaceChildren();if(reduced)return;for(let i=0;i<(coarse?7:11);i++){const rose=document.createElement('span');rose.className='rose';rose.textContent=i%2?'🌹':'♡';rose.style.left=(i*37%93)+'%';rose.style.top='0';rose.style.animationDelay=(i*.16)+'s';rose.style.opacity='.55';rose.addEventListener('animationend',()=>rose.remove(),{once:true});zone.appendChild(rose)}}
+    function fireworks(){if(reduced)return;const r=$('finalHeartCanvas').getBoundingClientRect();const y=Math.max(40,Math.min(innerHeight*.65,r.top+r.height*.42));const x=Math.max(20,Math.min(innerWidth-20,r.left+r.width*.5));for(let i=0;i<3;i++)fireTimers.push(setTimeout(()=>{if(!$('finale').hidden&&!document.hidden)spawn(i===0?x*.52:i===1?x:Math.min(innerWidth-25,x*1.45),Math.max(45,y-20*(i%2)),coarse?16:24,'firework')},1450+i*210))}
+    function momentText(d){return new Intl.DateTimeFormat(undefined,{year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'}).format(d)}
+    function setMoment(){moment=new Date();$('finalMoment').textContent=momentText(moment);$('momentZone').textContent=Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g,' ')+' · your local time'}
+    function startFinale(replay=false){stopFinalAnimation();if(!openedFinal){openedFinal=true;setMoment();$('finaleIntro').hidden=true;$('finaleReveal').hidden=false;window.scrollTo({top:0,behavior:'instant'});}else if(replay){window.scrollTo({top:0,behavior:'instant'});}animateFinalHeart();letterReveal();rainRoses();fireworks();if(!state.music)$('musicBtn').click()}
+    $('finaleBtn').addEventListener('click',()=>startFinale());$('envelopeFinal').addEventListener('click',()=>startFinale());$('finaleHeartsBtn').addEventListener('click',()=>startFinale(true));
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){stopFinalAnimation();$('finalLetterWrap').classList.remove('typing');if(openedFinal){drawHeart(heartParticles(),1);$('finalHeartName').parentElement.classList.add('show')}}});
+    document.addEventListener('chapterchange',e=>{if(e.detail!==6){stopFinalAnimation();$('finalLetterWrap').classList.remove('typing');if(openedFinal){drawHeart(heartParticles(),1);$('finalHeartName').parentElement.classList.add('show')} $('roseRain').replaceChildren()}});
+    function fitText(c,value,maxWidth,size,font){let s=size;while(s>18){c.font=s+'px '+font;if(c.measureText(value).width<=maxWidth)break;s-=2}c.fillText(value,540,0,maxWidth)}
+    function centerText(c,value,y,size,color,font='Georgia, serif',maxWidth=880){c.save();c.translate(0,y);c.fillStyle=color;c.textAlign='center';fitText(c,value,maxWidth,size,font);c.restore()}
+    function wrapText(c,value,y,maxWidth,lineHeight){const words=value.split(/\s+/);let line='';for(const word of words){const next=line?line+' '+word:word;if(line&&c.measureText(next).width>maxWidth){c.fillText(line,540,y);y+=lineHeight;line=word}else line=next}if(line)c.fillText(line,540,y,maxWidth);return y+lineHeight}
+    async function saveMemory(){const b=$('saveMemoryBtn'),status=$('memoryStatus');b.disabled=true;status.textContent='Creating your keepsake…';try{const out=document.createElement('canvas');out.width=1080;out.height=1350;const c=out.getContext('2d');if(!c)throw Error('Canvas not available');const g=c.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#2c1743');g.addColorStop(.55,'#522b5d');g.addColorStop(1,'#271330');c.fillStyle=g;c.fillRect(0,0,1080,1350);const glow=c.createRadialGradient(540,380,20,540,380,680);glow.addColorStop(0,'#bd689b50');glow.addColorStop(1,'#bd689b00');c.fillStyle=glow;c.fillRect(0,0,1080,1350);c.strokeStyle='#e9aec5';c.lineWidth=2;c.strokeRect(42,42,996,1266);c.strokeStyle='#f1c6df55';c.strokeRect(55,55,970,1240);for(let i=0;i<70;i++){const x=80+(i*137)%920,y=80+(i*193)%1180;c.globalAlpha=.12+(i%3)*.08;c.drawImage(heartSprites[i%5],x,y,13+(i%5)*5,13+(i%5)*5)}c.globalAlpha=1;centerText(c,'A  L I T T L E  F O R E V E R',130,25,'#f9ccdf','Arial');for(let i=0;i<96;i++){const [x,y]=heartPoint(i/96*Math.PI*2);c.drawImage(heartSprites[i%5],540+x*12.5-12,334+y*12.5-12,24,24)}centerText(c,finalName(),345,55,'#fff1f5','Georgia, serif',310);centerText(c,'HAPPY NEW YEAR',565,38,'#ffe3ed','Georgia');centerText(c,'2027',675,117,'#ffd4e4','Georgia');c.strokeStyle='#f3c7df77';c.beginPath();c.moveTo(310,718);c.lineTo(770,718);c.stroke();c.fillStyle='#f9e0eb';c.font='33px Georgia';c.textAlign='center';let y=wrapText(c,'The world has billions of people, but this little universe was made for you.',790,810,48);y=wrapText(c,'May Allah protect your smile, fulfill your dreams and make this your most beautiful year yet.',y+18,810,48);centerText(c,'With love, always. ♡',1045,32,'#ffc1d8','Georgia');centerText(c,'A MOMENT THAT BELONGS TO YOU',1135,20,'#eec4dd','Arial');centerText(c,momentText(moment||new Date()),1180,25,'#fff1f5','Arial',880);centerText(c,Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g,' '),1213,18,'#d9b8d2','Arial');const blob=await new Promise((resolve,reject)=>out.toBlob(b=>b?resolve(b):reject(Error('Unable to create image')),'image/png'));const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='a-little-forever-2027.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent='Your memory card is ready. ♡';}catch(err){status.textContent='Could not save the card in this browser. Please try again or take a screenshot.'}finally{b.disabled=false}}
+    $('saveMemoryBtn').addEventListener('click',saveMemory);
     // Ambient interactions
     let lastTap = 0;
     document.addEventListener('click', (e) => {
@@ -1118,7 +1148,7 @@ body::before{z-index:-2;background:radial-gradient(ellipse at 12% 18%,#f478b33b,
 <script>
 (()=>{const by=id=>document.getElementById(id),pages=[...document.querySelectorAll('.scene')],hero=by('hero');let current=-1,launch=false;
 const labels=['A gift for you','A little hug','Your name in the stars','A jar of happiness','Make a wish','Little dreams','One last surprise'];
-function go(i){i=Math.max(-1,Math.min(pages.length-1,i));current=i;hero.hidden=i!==-1;hero.style.display=i===-1?'':'none';pages.forEach((p,k)=>{p.hidden=k!==i;p.classList.toggle('chapter-page',k===i)});document.querySelector('.progress-wrap').hidden=i<0;by('storyProgress').style.width=(Math.max(0,i+1)/7*100)+'%';by('stepLabel').textContent=i<0?'':'Surprise '+(i+1)+' of 7';window.scrollTo({top:0,behavior:'instant'});}
+function go(i){i=Math.max(-1,Math.min(pages.length-1,i));current=i;hero.hidden=i!==-1;hero.style.display=i===-1?'':'none';pages.forEach((p,k)=>{p.hidden=k!==i;p.classList.toggle('chapter-page',k===i)});document.querySelector('.progress-wrap').hidden=i<0;by('storyProgress').style.width=(Math.max(0,i+1)/7*100)+'%';by('stepLabel').textContent=i<0?'':'Surprise '+(i+1)+' of 7';window.scrollTo({top:0,behavior:'instant'});document.dispatchEvent(new CustomEvent('chapterchange',{detail:i}));}
 pages.forEach((p,i)=>{const nav=document.createElement('div');nav.className='scene-nav';const back=document.createElement('button'),next=document.createElement('button');back.className='back-link';next.className='btn';back.textContent=i===0?'← Home':'← Back';next.textContent=i===6?'Back to the beginning ♡':'Next surprise →';back.onclick=()=>go(i-1);next.onclick=()=>go(i===6?-1:i+1);nav.append(back,next);p.append(nav)});
 by('startStory').addEventListener('click',()=>launch=true);
 for(const id of ['saveNameBtn','skipNameBtn'])by(id).addEventListener('click',()=>{if(launch){launch=false;const name=by('heroName').textContent;if(name!=='someone special'){pages[0].querySelector('.eyebrow').textContent='Happy New Year, '+name+' ♡'}else pages[0].querySelector('.eyebrow').textContent='Happy New Year ♡';go(0)}});
